@@ -64,7 +64,7 @@ try {
   assert(!restored.url().includes("#"));
   await restored.close();
   console.log(
-    "OK ayrı cihazda yönetim erişimi ve özel anahtarın adresten temizlenmesi",
+    "OK ayrı tarayıcı oturumunda yönetim erişimi ve özel anahtarın adresten temizlenmesi",
   );
   const recipients = new Set();
   for (const [i, person] of panel.people.entries()) {

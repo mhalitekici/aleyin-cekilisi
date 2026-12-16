@@ -6,7 +6,7 @@
 
 Türkçe aile çekilişi Vercel’de yayımlandı. Neon’da gerçek veri yazma, bağımsız tarayıcılarda okuma, sonuç tüketimi ve silme doğrulandı. Ücretsiz Neon kaynağı Frankfurt’ta. Üretim verisi yerel testlerden ayrı. Mevcut kurulum için kullanıcıdan ek anahtar veya ödeme gerekmiyor.
 
-Son uygulama kodu **0b1141727161dbb3353aa26848841d04491487be**. [Dokümantasyon dahil güncel main kaydı](https://github.com/mhalitekici/aleyin-cekilisi/commits/main/). İnceleme arşivindeki YAYIN.txt dosyası paketleme anındaki tam Git kimliğini verir.
+Canlı kontrolün yapıldığı sürüm **abe77c8f7a87f791d34fe39b4656c943b55bc3ea**. Özel yönetim bağlantısıyla ayrı oturumda kurtarma da doğrulandı. Son uygulama kodu **0b1141727161dbb3353aa26848841d04491487be**. [Dokümantasyon dahil güncel main kaydı](https://github.com/mhalitekici/aleyin-cekilisi/commits/main/). İnceleme arşivindeki YAYIN.txt dosyası paketleme anındaki tam Git kimliğini verir.
 
 ## Ürün
 

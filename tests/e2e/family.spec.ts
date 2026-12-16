@@ -19,6 +19,10 @@ test("Ekran boyutları ve deneme", async ({ page, browserName }) => {
   ]) {
     await page.setViewportSize({ width, height });
     await page.evaluate(() => document.fonts.ready);
+    await page.locator(".art img").evaluate(async (el: HTMLImageElement) => {
+      await new Promise(requestAnimationFrame);
+      await el.decode();
+    });
     await fits(page);
     if (browserName === "chromium" && [390, 1440].includes(width))
       await page.screenshot({
@@ -41,6 +45,18 @@ test("Aile çekilişi", async ({ page, browser, browserName }) => {
     await fits(p);
     if (mobile) return;
     await p.evaluate(() => document.fonts.ready);
+    if (
+      name === "result" ||
+      name === "completed" ||
+      name === "wizard" ||
+      name === "themes"
+    ) {
+      await p.waitForFunction(() =>
+        [...document.querySelectorAll(".result,.enter")].every(
+          (node) => getComputedStyle(node).opacity === "1",
+        ),
+      );
+    }
     await p.screenshot({
       path: "docs/screenshots/" + name + ".png",
       fullPage: true,
