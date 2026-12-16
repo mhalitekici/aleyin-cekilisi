@@ -1,0 +1,3 @@
+# Aleyin-Çekilişi
+Use Turkish UI, strict TypeScript and the Next.js App Router. Keep secret-bearing code in src/server. PostgreSQL is the only persistent store. Pass explicit DTOs to the browser. Never log secrets, codes, recovery URLs, or assignments. Only an authenticated explicit POST may consume a result, with a conditional SQL update. Keep the accessible fallback independent of WebGL.
+Run npm run lint, npm run typecheck, npm test, npm run test:db, npm run build and npm run e2e. Use isolated local PostgreSQL for tests. Never run destructive fixtures on Neon. Use reviewed forward migrations. Push main to the connected Vercel project after verification. Production builds apply migrations using the Neon environment. Verify with a disposable event and delete it.
