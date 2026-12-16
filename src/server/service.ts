@@ -234,7 +234,22 @@ export async function run(
       );
       return { data: guest };
     }
-    z.strictObject({ confirm: z.literal(true) }).parse(body);
+    const { viewer } = z
+      .strictObject({
+        confirm: z.literal(true),
+        viewer: z.string().min(1).max(60),
+      })
+      .parse(body);
+    // Another tab on a shared device can replace the participant cookie.
+    // The session alone determines the id. The display name can only veto an action.
+    const sameGuest = await tx.execute(
+      sql`select 1 from participants where event=${slug} and id=${id} and name=${viewer}`,
+    );
+    if (!sameGuest.length)
+      throw new Problem(
+        403,
+        "Oturum başka bir sekmede değişti. Sayfayı yenileyip adını kontrol et.",
+      );
     if (action === "finish") {
       await tx.execute(
         sql`update participants set completed_at=now() where event=${slug} and id=${id} and revealed_at is not null and completed_at is null`,

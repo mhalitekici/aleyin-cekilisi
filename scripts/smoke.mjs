@@ -58,6 +58,14 @@ try {
   assert.equal(new Set(panel.people.map((p) => p.code)).size, 3);
   assert(!JSON.stringify(panel).match(/recipient|assignment/));
   console.log("OK kalıcılık, kodlar, yönetim gizliliği");
+  const restored = await browser.newPage();
+  await restored.goto(manage + "#" + panel.recovery);
+  await restored.getByTestId("member").first().waitFor({ timeout: 16000 });
+  assert(!restored.url().includes("#"));
+  await restored.close();
+  console.log(
+    "OK ayrı cihazda yönetim erişimi ve özel anahtarın adresten temizlenmesi",
+  );
   const recipients = new Set();
   for (const [i, person] of panel.people.entries()) {
     assert(/^\d{4}$/.test(person.code));
@@ -92,7 +100,12 @@ try {
     await guest.reload();
     await guest.getByText(/daha önce görüntüledin/).waitFor();
     assert.equal(
-      (await call(guest, slug + "/reveal", { confirm: true })).status,
+      (
+        await call(guest, slug + "/reveal", {
+          confirm: true,
+          viewer: person.name,
+        })
+      ).status,
       409,
     );
     await guest.close();

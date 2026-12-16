@@ -124,7 +124,7 @@ test("Aile çekilişi", async ({ page, browser, browserName }) => {
     await expect(p.getByText(/daha önce görüntüledin/)).toBeVisible();
     const replay = await p.request.post(
       link.replace("/draw/", "/api/events/") + "/reveal",
-      { data: { confirm: true }, headers: { origin: url } },
+      { data: { confirm: true, viewer: who }, headers: { origin: url } },
     );
     expect(replay.status()).toBe(409);
     await p.close();

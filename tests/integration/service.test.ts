@@ -60,7 +60,10 @@ test("yalnızca bir eşzamanlı istek sonuç alır", async () => {
   await expect(act("panel", b.cookie)).rejects.toMatchObject({ status: 401 });
   const results = await Promise.allSettled(
     Array.from({ length: 12 }, (_, i) =>
-      act("reveal", i % 2 ? a.cookie : b.cookie, { confirm: true }),
+      act("reveal", i % 2 ? a.cookie : b.cookie, {
+        confirm: true,
+        viewer: panel.people[0].name,
+      }),
     ),
   );
   expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
@@ -89,6 +92,19 @@ test("etkinlik izolasyonu ve katılımcı ayrımı", async () => {
     a.act("reveal", login.cookie, { confirm: true }),
   ).rejects.toMatchObject({ status: 410 });
   for (const x of [a, b]) await x.act("delete", x.cookie, { confirm: true });
+});
+test("paylaşılan cihazda eski sekme başka bir kişinin sonucunu açamaz", async () => {
+  const { panel, act, cookie } = await fixture();
+  const [first, second] = panel.people;
+  const login = await act("login", "", { code: second.code });
+  await expect(
+    act("reveal", login.cookie, { confirm: true, viewer: first.name }),
+  ).rejects.toMatchObject({ status: 403 });
+  expect((await act("guest", login.cookie)).data).toEqual({
+    name: second.name,
+    done: false,
+  });
+  await act("delete", cookie, { confirm: true });
 });
 test("yanlış kod ve kalıcı yavaşlatma", async () => {
   const { panel, act, cookie } = await fixture();

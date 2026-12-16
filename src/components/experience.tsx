@@ -38,6 +38,7 @@ export default function Experience({
         ? { recipient: "Deniz" }
         : await api<{ recipient: string }>(event.slug + "/reveal", {
             confirm: true,
+            viewer: guest?.name,
           });
       show(data.recipient);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -65,7 +66,10 @@ export default function Experience({
     ask(false);
     stage("done");
     if (!demo)
-      void api(event.slug + "/finish", { confirm: true }).catch(() => {});
+      void api(event.slug + "/finish", {
+        confirm: true,
+        viewer: guest?.name,
+      }).catch(() => {});
   }
   const finished = phase === "done" || phase === "used";
   return (
